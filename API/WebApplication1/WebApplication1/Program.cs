@@ -5,7 +5,15 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer(); // Required for Minimal APIs
 builder.Services.AddSwaggerGen();           // Registers the Swagger generator
 
-
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowReactApp", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173") // Match your React dev server URL (no trailing slash)
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 
 var aiBasedUrl = builder.Configuration["AI_BASE"] ?? "http://localhost:8000";
 
@@ -23,6 +31,8 @@ if (app.Environment.IsDevelopment())
 
 
 app.UseHttpsRedirection();
+
+app.UseCors("AllowReactApp");
 
 app.UseAuthorization();
 
