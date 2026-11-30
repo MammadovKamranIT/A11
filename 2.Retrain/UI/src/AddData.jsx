@@ -1,9 +1,11 @@
 
-import React, { useState } from "react";
+import React, {useRef, useState} from "react";
 import "../Design.css";
 
 
 export default function AddData() {
+
+
     const [form, setForm] = useState({
         city: "",
         sqm: "",
@@ -13,21 +15,29 @@ export default function AddData() {
 
     });
 
-    const [price, setPrice] = useState(null);
+
+    const [file, setFile] = useState(null);
+
 
     const [message, setMessage] = useState("");
 
 
     const handleChange = (e) => {
+
+
         setForm({
             ...form,
             [e.target.name]: e.target.value,
-        });
-        setPrice(null);
+        })
+
+
+
     };
 
-    const handlePredict = async (e) => {
+
+    const handleAdd = async (e) => {
         e.preventDefault();
+
 
 
         // Replace with your ML backend API
@@ -37,20 +47,40 @@ export default function AddData() {
                 "Content-Type": "application/json",
             },
             body: JSON.stringify(form),
+
+
+
         });
 
-        if (form.price == null) {
 
-        const data = await response.json();
-        setPrice(data.priceAZN); }
+        setMessage("✨ Data was added successfully!");
 
-        else {
-            setMessage("✨ Data was added successfully!");
 
-        }
     };
 
+
+
+    const handleUpload = async () => {
+
+
+        const formData = new FormData();
+        formData.append("file", file, file.name);
+
+        const response = await fetch("http://localhost:5157/api/csv", {
+
+            method: "POST",
+            body: formData,
+
+        });
+
+        setMessage("✨ Data was added successfully!");
+
+
+    }
+
+
     return (
+
         <div className="predictor-page">
             <div className="predictor-card">
                 <div className="logo">⌂ EstatePredict</div>
@@ -58,14 +88,14 @@ export default function AddData() {
                 <h1>Add new data</h1>
 
 
-                <form onSubmit={handlePredict}>
+                <form onSubmit={handleAdd}>
                     <label>City</label>
                     <input
                         name="city"
                         placeholder="Enter city"
                         value={form.city}
                         onChange={handleChange}
-                        required
+
                     />
 
                     <label>Square meters (m²)</label>
@@ -76,7 +106,7 @@ export default function AddData() {
                         value={form.sqm}
                         onChange={handleChange}
                         min="1"
-                        required
+
                     />
 
                     <div className="input-row">
@@ -89,7 +119,7 @@ export default function AddData() {
                                 value={form.bedrooms}
                                 onChange={handleChange}
                                 min="0"
-                                required
+
                             />
                         </div>
 
@@ -102,7 +132,7 @@ export default function AddData() {
                                 value={form.bathrooms}
                                 onChange={handleChange}
                                 min="0"
-                                required
+
                             />
                         </div>
 
@@ -115,7 +145,7 @@ export default function AddData() {
                                 value={form.price}
                                 onChange={handleChange}
                                 min="0"
-                                required
+
                             />
                         </div>
 
@@ -124,22 +154,24 @@ export default function AddData() {
                     <button type="submit">
                         ✨ Add data
                     </button>
-                    <div>
-                        <input
-                            type="file"
-                            accept=".csv"
-                            ref={fileInputRef}
-                            onChange={handleFileChange}
-                            style={{ display: "none" }}
-                        />
-                        <button type="button" onClick={handleButtonClick}>
-                            Import & Append CSV
-                        </button>
-
-                    </div>
 
 
                 </form>
+
+                <div>
+                    <input
+                        type="file"
+                        accept=".csv"
+                        onChange={(e) => setFile(e.target.files[0])}
+                    />
+
+
+                    <button onClick={handleUpload}>
+                        Import & Append CSV
+                    </button>
+
+                </div>
+
 
                 {message && (
                     <p style={{ color: "green" }}>
@@ -147,12 +179,6 @@ export default function AddData() {
                     </p>
                 )}
 
-                {/*{price !== null && (*/}
-                {/*    <div className="result">*/}
-                {/*        <p>Estimated Property Value</p>*/}
-                {/*        <h2>{Number(price).toLocaleString()} AZN</h2>*/}
-                {/*    </div>*/}
-                {/*)}*/}
             </div>
         </div>
     );

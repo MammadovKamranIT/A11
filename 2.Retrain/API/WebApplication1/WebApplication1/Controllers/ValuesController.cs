@@ -13,19 +13,20 @@ namespace WebApplication1.Controllers
 
         private readonly HttpClient _httpClient;
 
-        public ValuesController(IHttpClientFactory factory) {
+        public ValuesController(IHttpClientFactory factory)
+        {
 
 
             _httpClient = factory.CreateClient("ai");
-        
-        
+
+
         }
 
 
         [HttpPost]
         public async Task<IActionResult> Predict([FromBody] PredictIn predict)
 
-        {   
+        {
 
             var result = await _httpClient.PostAsJsonAsync("/predict", predict);
 
@@ -40,7 +41,7 @@ namespace WebApplication1.Controllers
             }
 
             if (predict.Price == null)
-            
+
             {
 
                 var prediction = await result.Content.ReadFromJsonAsync<PredictOut>();
@@ -51,37 +52,10 @@ namespace WebApplication1.Controllers
 
             else { return NoContent(); }
 
-            // GET: api/<ValuesController>
 
         }
-            
-            
-        //[HttpGet]
-        //public IEnumerable<string> Get()
-        //{
-        //    return new string[] { "value1", "value2" };
-        //}
 
-        //// GET api/<ValuesController>/5
-        //[HttpGet("{id}")]
-        //public string Get(int id)
-        //{
-        //    return "value";
-        //}
-
-        //// POST api/<ValuesController>
-     
-
-        //// PUT api/<ValuesController>/5
-        //[HttpPut("{id}")]
-        //public void Put(int id, [FromBody] string value)
-        //{
-        //}
-
-        //// DELETE api/<ValuesController>/5
-        //[HttpDelete("{id}")]
-        //public void Delete(int id)
-        //{
-        //}
     }
+
+      
 }

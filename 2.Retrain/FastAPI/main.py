@@ -1,6 +1,8 @@
+import csv
+import io
 import os
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 
 import joblib
 import traceback
@@ -54,11 +56,11 @@ class PredictInput(BaseModel):
 
 @app.post("/predict")
 async def predict (request: PredictInput):
+
+    print("hello")
+
     if PIPELINE is None:
         raise HTTPException(status_code=500, detail="Model could not be loaded")
-
-    print (f'Bedrooms:{request.bedrooms}')
-    print (f'Target:{request}')
 
     if request.price != None:
         
@@ -88,7 +90,37 @@ async def predict (request: PredictInput):
         traceback.print_exc()
         raise HTTPException(status_code=500, detail = "Model could not be loaded")
 
+
+
+
+
+@app.post("/append-csv")
+async def append_csv(file: UploadFile = File(...)):
+
+
+    print("hello")
     
+    raw_bytes = await file.read()
+
+    text = raw_bytes.decode("utf-8-sig")
+
+    reader = csv.reader(io.StringIO(text, newline=""))
+    
+    rows = list(reader)
+
+    
+    file_exists = os.path.isfile(FILE_PATH) and os.path.getsize(FILE_PATH) > 0
+
+    rows_to_write = rows[1:] if file_exists else rows
+
+    with open(FILE_PATH, mode="a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerows(rows_to_write)
+
+
+
+
+
 
 
 
