@@ -66,7 +66,7 @@ export default function AddData() {
         const formData = new FormData();
         formData.append("file", file, file.name);
 
-        const response = await fetch("http://localhost:5157/api/csv", {
+        const response = await fetch('http://localhost:5157/api/csv/forward', {
 
             method: "POST",
             body: formData,

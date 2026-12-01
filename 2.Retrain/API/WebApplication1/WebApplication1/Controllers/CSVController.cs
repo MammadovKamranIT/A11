@@ -31,14 +31,16 @@ namespace WebApplication1.Controllers
         {
 
 
-            using var form = new MultipartFormDataContent();
+            using var content = new MultipartFormDataContent();
             using var fileStream = file.OpenReadStream();
             using var streamContent = new StreamContent(fileStream);
-            form.Add(streamContent, "file", file.FileName);
+            content.Add(streamContent, "file", file.FileName);
 
-            var result = await _httpClient.PostAsync("/append-csv", form);
+            var result = await _httpClient.PostAsync("/append-csv", content);
 
-        
+
+            return NoContent();
+
 
 
         }
