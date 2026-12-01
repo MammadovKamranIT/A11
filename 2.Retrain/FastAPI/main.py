@@ -4,6 +4,7 @@ import os
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 
+from fastapi.responses import JSONResponse
 import joblib
 import traceback
 from pathlib import Path
@@ -11,6 +12,12 @@ from pydantic import BaseModel
 
 import pandas as pd  
 import sklearn
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder
 
 
 
@@ -47,26 +54,32 @@ except Exception as e:
 
 
 class PredictInput(BaseModel):
+
+    bedrooms: float|int
+    bathrooms: float|int
+    sqm: float|int
+    city: str
+
+
+    
+class addRow(BaseModel):
+
     price: int | None = None
     bedrooms: float|int
     bathrooms: float|int
     sqm: float|int
     city: str
-    
+
+
 
 @app.post("/predict")
 async def predict (request: PredictInput):
 
-    print("hello")
 
     if PIPELINE is None:
         raise HTTPException(status_code=500, detail="Model could not be loaded")
 
-    if request.price != None:
-        
-        new_df = pd.DataFrame([request.model_dump()])
-        header = not os.path.exists(FILE_PATH)
-        new_df.to_csv(FILE_PATH, mode='a', header=header, index=False)
+   
 
 
     try:
@@ -82,6 +95,7 @@ async def predict (request: PredictInput):
         prediction = PIPELINE.predict(features_df)[0]
     
     
+    
         return {'PriceAZN': float (prediction)}
 
     
@@ -93,12 +107,22 @@ async def predict (request: PredictInput):
 
 
 
+ 
 
-@app.post("/append-csv")
-async def append_csv(file: UploadFile = File(...)):
+@app.post("/addRow")
+async def add_row(request: addRow):
 
 
-    print("hello")
+    new_df = pd.DataFrame([request.model_dump()])
+    header = not os.path.exists(FILE_PATH)
+    new_df.to_csv(FILE_PATH, mode='a', header=header, index=False)
+
+
+
+
+@app.post("/addCsv")
+async def add_csv(file: UploadFile = File(...)):
+
     
     raw_bytes = await file.read()
 
@@ -126,6 +150,31 @@ async def append_csv(file: UploadFile = File(...)):
 
 @app.post("/retrain")
 async def retrain():
-    pass
+    
+    
+    data = pd.read_csv(FILE_PATH)
+    y = data['PriceAZN'].astype(float)
+    X = data.drop('PriceAZN', axis=1)
 
-        
+    X_train, X_test, y_train, y_test = train_test_split (X, y, test_size=0.2, random_state=42)
+
+    PIPELINE.fit(X_train, y_train)
+
+    PIPELINE.predict(X_test)
+
+
+    bundle = {
+
+    'pipeline': PIPELINE,
+    'featured_order': ['Bedrooms', 'Bathrooms', 'Sqm', 'City'],
+
+
+    }
+
+
+
+
+    joblib.dump(bundle, MODEL_PATH)
+
+    return { "✨Retraining finished!" }
+

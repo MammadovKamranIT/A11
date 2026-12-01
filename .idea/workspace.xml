@@ -5,11 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f310f37a-06d7-4a30-b850-a682aba6f77c" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/2.Retrain/API/WebApplication1/WebApplication1/Controllers/CSVController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/2.Retrain/API/WebApplication1/WebApplication1/Controllers/CSVController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/2.Retrain/API/WebApplication1/WebApplication1/Controllers/CSVController.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/2.Retrain/API/WebApplication1/WebApplication1/Controllers/ValuesController.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/2.Retrain/API/WebApplication1/WebApplication1/DTOs/PredictIn.cs" beforeDir="false" afterPath="$PROJECT_DIR$/2.Retrain/API/WebApplication1/WebApplication1/DTOs/PredictIn.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/2.Retrain/FastAPI/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/2.Retrain/FastAPI/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/2.Retrain/Model/housing_az_realistic.csv" beforeDir="false" afterPath="$PROJECT_DIR$/2.Retrain/Model/housing_az_realistic.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/2.Retrain/Model/model.pkl" beforeDir="false" afterPath="$PROJECT_DIR$/2.Retrain/Model/model.pkl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/2.Retrain/Model/trainingModel.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/2.Retrain/Model/trainingModel.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/2.Retrain/UI/Design.css" beforeDir="false" afterPath="$PROJECT_DIR$/2.Retrain/UI/Design.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/2.Retrain/UI/src/AddData.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/2.Retrain/UI/src/AddData.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/2.Retrain/UI/src/PricePredictor.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/2.Retrain/UI/src/PricePredictor.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,6 +61,7 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\WebStorm 2026.1\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -72,7 +79,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1796110055516</updated>
-      <workItem from="1796110056905" duration="2886000" />
+      <workItem from="1796110056905" duration="24955000" />
     </task>
     <servers />
   </component>

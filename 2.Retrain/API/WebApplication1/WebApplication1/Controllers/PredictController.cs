@@ -7,13 +7,13 @@ namespace WebApplication1.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ValuesController : ControllerBase
+    public class PredictController : ControllerBase
     {
 
 
         private readonly HttpClient _httpClient;
 
-        public ValuesController(IHttpClientFactory factory)
+        public PredictController(IHttpClientFactory factory)
         {
 
 
@@ -40,17 +40,14 @@ namespace WebApplication1.Controllers
 
             }
 
-            if (predict.Price == null)
+         
 
-            {
+            var prediction = await result.Content.ReadFromJsonAsync<PredictOut>();
 
-                var prediction = await result.Content.ReadFromJsonAsync<PredictOut>();
+            return Ok(prediction);
 
-                return Ok(prediction);
+            
 
-            }
-
-            else { return NoContent(); }
 
 
         }

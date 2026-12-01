@@ -3,6 +3,7 @@ import React, {useRef, useState} from "react";
 import "../Design.css";
 
 
+
 export default function AddData() {
 
 
@@ -22,6 +23,8 @@ export default function AddData() {
     const [message, setMessage] = useState("");
 
 
+
+
     const handleChange = (e) => {
 
 
@@ -29,6 +32,9 @@ export default function AddData() {
             ...form,
             [e.target.name]: e.target.value,
         })
+
+
+        setMessage(null);
 
 
 
@@ -41,7 +47,8 @@ export default function AddData() {
 
 
         // Replace with your ML backend API
-        const response = await fetch("http://localhost:5157/api/values", {
+        const response = await fetch("http://localhost:5157/api/addData/addrow", {
+
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -63,10 +70,11 @@ export default function AddData() {
     const handleUpload = async () => {
 
 
+
         const formData = new FormData();
         formData.append("file", file, file.name);
 
-        const response = await fetch('http://localhost:5157/api/csv/forward', {
+        const response = await fetch('http://localhost:5157/api/addData/addCsv', {
 
             method: "POST",
             body: formData,
@@ -74,6 +82,32 @@ export default function AddData() {
         });
 
         setMessage("✨ Data was added successfully!");
+
+
+    }
+
+
+
+    const handleRetrain = async () => {
+
+
+        const response = await fetch('http://localhost:5157/api/addData/retrain', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                // Include auth token if using JWT
+                // 'Authorization': `Bearer ${localStorage.getItem('token')}`
+            },
+        });
+
+
+        const text = await response.text();
+        const data = text ? JSON.parse(text) : {};
+        const cleanText = Array.isArray(data) ? data.join(', ') : data;
+
+
+
+        setMessage(cleanText);
 
 
     }
@@ -159,10 +193,10 @@ export default function AddData() {
                 </form>
 
                 <div>
-                    <input
+                    <input className="textInput"
                         type="file"
                         accept=".csv"
-                        onChange={(e) => setFile(e.target.files[0])}
+                        onChange={(e) => {setFile(e.target.files[0]); setMessage(null)} }
                     />
 
 
@@ -173,13 +207,24 @@ export default function AddData() {
                 </div>
 
 
+                <div>
+                    <button onClick={handleRetrain}>
+                        Retrain
+                    </button>
+                </div>
+
+
+
                 {message && (
-                    <p style={{ color: "green" }}>
+                    <p style={{ color: "green", fontSize: "1.2rem" }}>
                         {message}
                     </p>
                 )}
 
             </div>
+
         </div>
+
     );
+
 }

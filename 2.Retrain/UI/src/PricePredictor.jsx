@@ -25,7 +25,7 @@ export default function PricePredictor() {
         e.preventDefault();
 
         // Replace with your ML backend API
-        const response = await fetch("http://localhost:5157/api/values", {
+        const response = await fetch("http://localhost:5157/api/predict", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
